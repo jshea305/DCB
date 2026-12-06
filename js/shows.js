@@ -1,5 +1,5 @@
 // DownCity Band - Upcoming Shows
-const SHOWS_CSV_URL = 'PASTE_YOUR_WEBSITE_SHOWS_CSV_URL_HERE';
+const SHOWS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSdaOcRoj764JGxFgSfy_HPGJv2zDyS-kKnhguG2eu97RYYfs_Wpb6sXTPocshnfgWz3cFoYZhoZQQI/pub?gid=313956637&single=true&output=csv';
 
 function parseShowsCSV(text) {
   return text.trim().split(/\r?\n/).map(line => {
