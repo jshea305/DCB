@@ -32,6 +32,7 @@
 }
     
 </script>
+  <script src="./js/shows.js?v=1"></script>
 
 <link rel="stylesheet" href="css/styles.css">
   <meta charset="UTF-8">
@@ -143,61 +144,18 @@
 </div>
   </section>
 
+<!-- Shows Section -->
+<section id="shows" class="shows-section">
+  <h2 class="section-title">Upcoming Shows</h2>
+  <p class="shows-subtitle">Click on public event names for venue map &amp; details</p>
 
-    <!-- Shows Section -->
-  <section id="shows" class="shows-section">
-    <h2 class="section-title">Upcoming Shows</h2>
-    <p class="shows-subtitle">Click on public event names for venue map &amp; details</p>
+  <div id="shows-container" class="shows-list">
+    <!-- Rows from Website Shows sheet render here -->
+  </div>
+</section>
 
-    <div id="shows-container" class="shows-list"></div>
 
-    <script>
-      fetch('./data/shows.json?v=' + Date.now())
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP status ' + res.status);
-          return res.json();
-        })
-        .then(data => {
-          const container = document.getElementById('shows-container');
-          if (!container) return;
-
-          // Flatten nested arrays if data came in as [[...]]
-          let shows = Array.isArray(data) ? data.flat(2) : (data.shows || []);
-
-          if (!shows || shows.length === 0) {
-            container.innerHTML = '<div class="show-item"><div class="show-name">No upcoming public shows currently scheduled.</div></div>';
-            return;
-          }
-
-          container.innerHTML = shows.map(show => {
-            const name = show.name || show.venue || 'Upcoming Gig';
-            const date = show.date || '';
-            const mapLink = show.map_link || show.mapLink || '';
-
-            const nameHtml = mapLink
-              ? `<a href="${mapLink}" target="_blank" rel="noopener">${name}</a>`
-              : name;
-
-            return `
-              <div class="show-item">
-                <div class="show-details">
-                  <div class="show-name">${nameHtml}</div>
-                </div>
-                <div class="show-date">${date}</div>
-              </div>
-            `;
-          }).join('');
-        })
-        .catch(err => {
-          console.error('Error loading shows:', err);
-          const container = document.getElementById('shows-container');
-          if (container) {
-            container.innerHTML = '<div class="show-item"><div class="show-name" style="color: #f87171;">Unable to load upcoming shows list.</div></div>';
-          }
-        });
-    </script>
-  </section>
-  </section>
+  
 <!-- VIP Fan List Section -->
   <section id="fan-list" style="padding: 3rem 1rem;">
     <div style="max-width: 600px; margin: 0 auto; padding: 2.5rem 1.5rem; background: rgba(46, 18, 45, 0.75); border: 2px solid var(--highlight); border-radius: 16px; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);">
